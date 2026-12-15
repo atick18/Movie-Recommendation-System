@@ -1,3 +1,4 @@
+from huggingface_hub import hf_hub_download
 import streamlit as st
 import pandas as pd
 import pickle
@@ -20,10 +21,17 @@ def fetch_poster(movie_id):
     return None
 
 
-# Load movie data and similarity matrix
+# Load movie data
 movie_list = pickle.load(open('movies.pkl', 'rb'))
-similarity = pickle.load(open('similarity.pkl', 'rb'))
 
+# Download similarity matrix from Hugging Face
+similarity_path = hf_hub_download(
+    repo_id="atick18/movie-recommendation-data",
+    filename="similarity.pkl",
+    repo_type="model"
+)
+
+similarity = pickle.load(open(similarity_path, 'rb'))
 
 # Streamlit application title
 st.title("Movie Recommendation System")
